@@ -1,4 +1,10 @@
+[![GGF Detail Forge image generation and upscaling](assets/detail-forge.jpg)](https://getgoingfast.pro/tools/detail-forge/)
+
 # GGF Detail Forge
+
+**[Quick Setup Helper and Windows download on Get Going Fast](https://getgoingfast.pro/tools/detail-forge/)**
+
+[Explore the GGF tools directory](https://getgoingfast.pro/tools/) · [The AI Hobby Guy on YouTube](https://youtube.com/@theaihobbyguy)
 
 Detail Forge runs two image workflows from The Local Lab on your Windows PC. Upscale an existing picture, or describe a scene and let MOSS generate the starting image. Choose Steppe, PiD, or Both to compare their results.
 
