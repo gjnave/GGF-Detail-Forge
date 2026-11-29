@@ -1,0 +1,37 @@
+{
+  "vae/flux2-vae_small.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/2929efe3cdd506c0a430bcfca70a9a8d805cc095/vae/flux2-vae_small.safetensors",
+    "sha256": "d8d52ba036475f5fb07c8b435e176d3d97ebfa82f0d1a1c317f9cc1e25bd013b",
+    "size": 249521340
+  },
+  "diffusion_models/moss_image_sft_int8_convrot.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/2929efe3cdd506c0a430bcfca70a9a8d805cc095/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+    "sha256": "b4d1475bc7eeffd7b809e82ea13a1fba1fb85c4e18365af3813722faa5c0fe4f",
+    "size": 5413698958
+  },
+  "text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/2929efe3cdd506c0a430bcfca70a9a8d805cc095/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+    "sha256": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c",
+    "size": 7343591088
+  },
+  "latent_upscale_models/steppe_flux_2_200M_1step.safetensors": {
+    "url": "https://huggingface.co/TensorForger/Steppe-Flux.2/resolve/ed6867c62927f79fc6d1d5b3ab0aad33d1e2aa71/steppe_flux_2_200M_1step.safetensors",
+    "sha256": "66adb14dab1db5115f3db3d9ee439ca528d630c92734ecc6542c8284b48a092a",
+    "size": 385123048
+  },
+  "diffusion_models/pid_1.5_flux2_1024_to_4096_4step_int8_convrot.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/PixelDiT/resolve/f1aa9118da0a0b53a4433e5de9a4de2e9aae2193/diffusion_models/pid_1.5_flux2_1024_to_4096_4step_int8_convrot.safetensors",
+    "sha256": "8ae33332c8ba4a27f0e2ca48732271ae4b6f0846095a502b74b0a30211cf57e9",
+    "size": 1585108864
+  },
+  "text_encoders/gemma_2_2b_it_elm_fp8_scaled.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/PixelDiT/resolve/f1aa9118da0a0b53a4433e5de9a4de2e9aae2193/text_encoders/gemma_2_2b_it_elm_fp8_scaled.safetensors",
+    "sha256": "87692b2ab1714028e29910ea645d96db656505ca0805051048d2298b225c02d1",
+    "size": 2618902308
+  },
+  "loras/moss_sft_4step_rank_64_lora_comfyui.safetensors": {
+    "url": "https://huggingface.co/lvladikov/MOSS-SFT-Distill-4step-LoRA/resolve/a8e3d03a8b3450bda45112f8b1d77c3fa48e59c0/moss_sft_4step_rank_64_lora_comfyui.safetensors",
+    "sha256": "18f7c24d2b66d4128b2af3a0d4115d7feb01aac1dc3ef702460d8ee29a9ff118",
+    "size": 594633680
+  }
+}

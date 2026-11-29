@@ -1,0 +1,3333 @@
+{
+ "id": "abd46f77-8e47-5a2c-a72f-ca2f5ec6adba",
+ "revision": 0,
+ "last_node_id": 929,
+ "last_link_id": 98,
+ "nodes": [
+  {
+   "id": 9,
+   "type": "ComfyMathExpression",
+   "pos": [
+    1460,
+    280
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 2,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 71
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    },
+    {
+     "localized_name": "expression",
+     "name": "expression",
+     "type": "STRING",
+     "widget": {
+      "name": "expression"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      45,
+      51
+     ]
+    },
+    {
+     "localized_name": "BOOL",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "title": "PiD width = 4 x picture width",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "a * 4"
+   ],
+   "widgets_values_named": {
+    "expression": "a * 4"
+   }
+  },
+  {
+   "id": 10,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    520,
+    40
+   ],
+   "size": [
+    420,
+    260
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      67,
+      87
+     ]
+    }
+   ],
+   "title": "Your prompt (MOSS draws it, PiD reads it too)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "Portrait of a young woman with freckles and windswept auburn hair, soft window light, shallow depth of field, photograph, sharp detail"
+   ],
+   "widgets_values_named": {
+    "value": "Portrait of a young woman with freckles and windswept auburn hair, soft window light, shallow depth of field, photograph, sharp detail"
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 15,
+   "type": "ComfyMathExpression",
+   "pos": [
+    1460,
+    450
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 2,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 72
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    },
+    {
+     "localized_name": "expression",
+     "name": "expression",
+     "type": "STRING",
+     "widget": {
+      "name": "expression"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      46,
+      52
+     ]
+    },
+    {
+     "localized_name": "BOOL",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "title": "PiD height = 4 x picture height",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "a * 4"
+   ],
+   "widgets_values_named": {
+    "expression": "a * 4"
+   }
+  },
+  {
+   "id": 23,
+   "type": "VAELoader",
+   "pos": [
+    20,
+    780
+   ],
+   "size": [
+    440,
+    80
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      36,
+      81,
+      96
+     ]
+    }
+   ],
+   "title": "VAE (FLUX.2, the one MOSS uses)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "flux2-vae_small.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae_small.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "flux2-vae_small.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "flux2-vae_small.safetensors"
+   }
+  },
+  {
+   "id": 51,
+   "type": "VAEEncode",
+   "pos": [
+    1180,
+    840
+   ],
+   "size": [
+    200,
+    60
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 70
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 36
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      50,
+      78
+     ]
+    }
+   ],
+   "title": "Encode (FLUX.2 VAE)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "VAEEncode"
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 61,
+   "type": "SaveImage",
+   "pos": [
+    2780,
+    40
+   ],
+   "size": [
+    520,
+    830
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 75
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "PiD 4x",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "MOSS-4K/pid"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "MOSS-4K/pid"
+   }
+  },
+  {
+   "id": 100,
+   "type": "UNETLoader",
+   "pos": [
+    20,
+    480
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      44,
+      47
+     ]
+    }
+   ],
+   "title": "PiD model (int8 = smaller, bf16 = same look)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "pid_1.5_flux2_1024_to_4096_4step_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/PixelDiT/resolve/main/diffusion_models/pid_1.5_flux2_1024_to_4096_4step_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "pid_1.5_flux2_1024_to_4096_4step_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "pid_1.5_flux2_1024_to_4096_4step_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 101,
+   "type": "CLIPLoader",
+   "pos": [
+    20,
+    620
+   ],
+   "size": [
+    440,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "title": "PiD text encoder (Gemma 2 2B, fp8 = smaller)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "gemma_2_2b_it_elm_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/PixelDiT/resolve/main/text_encoders/gemma_2_2b_it_elm_fp8_scaled.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "gemma_2_2b_it_elm_fp8_scaled.safetensors",
+    "pixeldit",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "gemma_2_2b_it_elm_fp8_scaled.safetensors",
+    "type": "pixeldit",
+    "device": "default"
+   }
+  },
+  {
+   "id": 102,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1460,
+    40
+   ],
+   "size": [
+    380,
+    120
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 41
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 67
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      43,
+      49
+     ]
+    }
+   ],
+   "title": "Caption -> PiD",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 103,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1460,
+    190
+   ],
+   "size": [
+    380,
+    60
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 43
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      55
+     ]
+    }
+   ],
+   "title": "No negative (CFG 1)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "ConditioningZeroOut"
+   }
+  },
+  {
+   "id": 104,
+   "type": "KSamplerSelect",
+   "pos": [
+    1900,
+    40
+   ],
+   "size": [
+    400,
+    60
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SAMPLER",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      56
+     ]
+    }
+   ],
+   "title": "Sampler: lcm",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "lcm"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "lcm"
+   }
+  },
+  {
+   "id": 105,
+   "type": "BasicScheduler",
+   "pos": [
+    1900,
+    130
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 44
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SIGMAS",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      57
+     ]
+    }
+   ],
+   "title": "PiD: 4 steps",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "BasicScheduler"
+   },
+   "widgets_values": [
+    "simple",
+    4,
+    1
+   ],
+   "widgets_values_named": {
+    "scheduler": "simple",
+    "steps": 4,
+    "denoise": 1
+   }
+  },
+  {
+   "id": 106,
+   "type": "VAELoader",
+   "pos": [
+    2340,
+    300
+   ],
+   "size": [
+    400,
+    60
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      60
+     ]
+    }
+   ],
+   "title": "pixel_space (PiD draws pixels, no VAE)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "pixel_space"
+   ],
+   "widgets_values_named": {
+    "vae_name": "pixel_space"
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 107,
+   "type": "ComfyMathExpression",
+   "pos": [
+    1460,
+    620
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 2,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 45
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 46
+    },
+    {
+     "localized_name": "c",
+     "name": "values.c",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    },
+    {
+     "localized_name": "expression",
+     "name": "expression",
+     "type": "STRING",
+     "widget": {
+      "name": "expression"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      48
+     ]
+    },
+    {
+     "localized_name": "BOOL",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "title": "Window direction: the long side",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "2 + (a >= b)"
+   ],
+   "widgets_values_named": {
+    "expression": "2 + (a >= b)"
+   }
+  },
+  {
+   "id": 108,
+   "type": "ContextWindowsManual",
+   "pos": [
+    1900,
+    270
+   ],
+   "size": [
+    400,
+    330
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 47
+    },
+    {
+     "localized_name": "context_length",
+     "name": "context_length",
+     "type": "INT",
+     "widget": {
+      "name": "context_length"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "context_overlap",
+     "name": "context_overlap",
+     "type": "INT",
+     "widget": {
+      "name": "context_overlap"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "context_schedule",
+     "name": "context_schedule",
+     "type": "COMBO",
+     "widget": {
+      "name": "context_schedule"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "context_stride",
+     "name": "context_stride",
+     "type": "INT",
+     "widget": {
+      "name": "context_stride"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "closed_loop",
+     "name": "closed_loop",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "closed_loop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "fuse_method",
+     "name": "fuse_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "fuse_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "dim",
+     "name": "dim",
+     "type": "INT",
+     "widget": {
+      "name": "dim"
+     },
+     "link": 48
+    },
+    {
+     "localized_name": "freenoise",
+     "name": "freenoise",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "freenoise"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cond_retain_index_list",
+     "name": "cond_retain_index_list",
+     "type": "STRING",
+     "widget": {
+      "name": "cond_retain_index_list"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "split_conds_to_windows",
+     "name": "split_conds_to_windows",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "split_conds_to_windows"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "latent_retain_index_list",
+     "name": "latent_retain_index_list",
+     "type": "STRING",
+     "widget": {
+      "name": "latent_retain_index_list"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "causal_window_fix",
+     "name": "causal_window_fix",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "causal_window_fix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "title": "PiD in 2048-px windows (less VRAM)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "ContextWindowsManual"
+   },
+   "widgets_values": [
+    2048,
+    512,
+    "standard_static",
+    1,
+    false,
+    "pyramid",
+    3,
+    false,
+    "",
+    false,
+    "",
+    false
+   ],
+   "widgets_values_named": {
+    "context_length": 2048,
+    "context_overlap": 512,
+    "context_schedule": "standard_static",
+    "context_stride": 1,
+    "closed_loop": false,
+    "fuse_method": "pyramid",
+    "dim": 3,
+    "freenoise": false,
+    "cond_retain_index_list": "",
+    "split_conds_to_windows": false,
+    "latent_retain_index_list": "",
+    "causal_window_fix": false
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 110,
+   "type": "PiDConditioning",
+   "pos": [
+    1900,
+    630
+   ],
+   "size": [
+    400,
+    102
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 49
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "link": 50
+    },
+    {
+     "localized_name": "latent_format",
+     "name": "latent_format",
+     "type": "COMBO",
+     "widget": {
+      "name": "latent_format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "degrade_sigma",
+     "name": "degrade_sigma",
+     "type": "FLOAT",
+     "widget": {
+      "name": "degrade_sigma"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      54
+     ]
+    }
+   ],
+   "title": "PiD Conditioning (your picture)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "PiDConditioning"
+   },
+   "widgets_values": [
+    "flux",
+    0.3
+   ],
+   "widgets_values_named": {
+    "latent_format": "flux",
+    "degrade_sigma": 0
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 111,
+   "type": "EmptyChromaRadianceLatentImage",
+   "pos": [
+    1900,
+    760
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 51
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 52
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      58
+     ]
+    }
+   ],
+   "title": "PiD output size",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "EmptyChromaRadianceLatentImage"
+   },
+   "widgets_values": [
+    4736,
+    2688,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 4736,
+    "height": 2688,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 112,
+   "type": "SamplerCustom",
+   "pos": [
+    2340,
+    40
+   ],
+   "size": [
+    400,
+    230
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 53
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 54
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 55
+    },
+    {
+     "localized_name": "sampler",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 56
+    },
+    {
+     "localized_name": "sigmas",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 57
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 58
+    },
+    {
+     "localized_name": "add_noise",
+     "name": "add_noise",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "add_noise"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "noise_seed",
+     "name": "noise_seed",
+     "type": "INT",
+     "widget": {
+      "name": "noise_seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      59
+     ]
+    },
+    {
+     "localized_name": "denoised_output",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "title": "PiD sampler",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "SamplerCustom"
+   },
+   "widgets_values": [
+    true,
+    0,
+    "fixed",
+    1
+   ],
+   "widgets_values_named": {
+    "add_noise": true,
+    "noise_seed": 0,
+    "control_after_generate": "fixed",
+    "cfg": 1
+   }
+  },
+  {
+   "id": 113,
+   "type": "VAEDecode",
+   "pos": [
+    2340,
+    390
+   ],
+   "size": [
+    400,
+    50
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 59
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 60
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      74
+     ]
+    }
+   ],
+   "title": "PiD -> image",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.43.0",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 903,
+   "type": "GetImageSize",
+   "pos": [
+    960,
+    840
+   ],
+   "size": [
+    200,
+    80
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 69
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "links": [
+      71
+     ]
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "links": [
+      72
+     ]
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "links": null
+    }
+   ],
+   "title": "Picture size",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "GetImageSize"
+   }
+  },
+  {
+   "id": 905,
+   "type": "SteppeLoadUpscaler",
+   "pos": [
+    20,
+    890
+   ],
+   "size": [
+    440,
+    100
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_name",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "dtype",
+     "name": "dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "upscaler",
+     "name": "upscaler",
+     "type": "STEPPE_UPSCALER",
+     "links": [
+      76,
+      77
+     ]
+    }
+   ],
+   "title": "Steppe model (200M = best, 20M = lite: faster, less VRAM)",
+   "properties": {
+    "aux_id": "tensorforger/ComfyUI-Steppe",
+    "ver": "df0ab4ba218e5b7509a6c30ecf0db55a0b17ab83",
+    "Node name for S&R": "SteppeLoadUpscaler"
+   },
+   "widgets_values": [
+    "steppe_flux_2_200M_1step.safetensors",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "model_name": "steppe_flux_2_200M_1step.safetensors",
+    "dtype": "auto"
+   }
+  },
+  {
+   "id": 906,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    960,
+    700
+   ],
+   "size": [
+    420,
+    110
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 98
+    },
+    {
+     "localized_name": "upscale_method",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "megapixels",
+     "name": "megapixels",
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution_steps",
+     "name": "resolution_steps",
+     "type": "INT",
+     "widget": {
+      "name": "resolution_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      69,
+      70,
+      73,
+      82
+     ]
+    }
+   ],
+   "title": "Size to ~1 MP (what PiD and Steppe are made for)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "lanczos",
+    1,
+    16
+   ],
+   "widgets_values_named": {
+    "upscale_method": "lanczos",
+    "megapixels": 1,
+    "resolution_steps": 16
+   }
+  },
+  {
+   "id": 907,
+   "type": "Fast Groups Muter (rgthree)",
+   "pos": [
+    520,
+    610
+   ],
+   "size": [
+    420,
+    130
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "OPT_CONNECTION",
+     "type": "*",
+     "links": null
+    }
+   ],
+   "title": "Toggle: PiD 4x / Steppe 4x",
+   "properties": {
+    "matchColors": "black",
+    "matchTitle": "",
+    "showNav": true,
+    "showAllGraphs": true,
+    "sort": "position",
+    "customSortAlphabet": "",
+    "toggleRestriction": "default"
+   }
+  },
+  {
+   "id": 908,
+   "type": "ColorMatchV2",
+   "pos": [
+    2340,
+    470
+   ],
+   "size": [
+    474.2828125,
+    150
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 2,
+   "inputs": [
+    {
+     "localized_name": "image_target",
+     "name": "image_target",
+     "type": "IMAGE",
+     "link": 74
+    },
+    {
+     "localized_name": "image_ref",
+     "name": "image_ref",
+     "type": "IMAGE",
+     "link": 73
+    },
+    {
+     "localized_name": "method",
+     "name": "method",
+     "type": "COMBO",
+     "widget": {
+      "name": "method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "multithread",
+     "name": "multithread",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "multithread"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      75
+     ]
+    }
+   ],
+   "title": "Color Match: back to your picture's colours (PiD runs a bit darker)",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "d3cfe21625e5170126ce06fbfcfe1d88108688c3",
+    "Node name for S&R": "ColorMatchV2"
+   },
+   "widgets_values": [
+    "mkl",
+    1,
+    true
+   ],
+   "widgets_values_named": {
+    "method": "mkl",
+    "strength": 1,
+    "multithread": true
+   }
+  },
+  {
+   "id": 909,
+   "type": "SteppeUpscaleLatent",
+   "pos": [
+    1460,
+    1000
+   ],
+   "size": [
+    360,
+    250
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "upscaler",
+     "name": "upscaler",
+     "type": "STEPPE_UPSCALER",
+     "link": 76
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "link": 78
+    },
+    {
+     "localized_name": "spatial",
+     "name": "spatial",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "spatial"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temporal",
+     "name": "temporal",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "temporal"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "hff",
+     "name": "hff",
+     "type": "FLOAT",
+     "widget": {
+      "name": "hff"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "guidance",
+     "name": "guidance",
+     "type": "FLOAT",
+     "widget": {
+      "name": "guidance"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      79
+     ]
+    }
+   ],
+   "title": "Steppe 2x",
+   "properties": {
+    "aux_id": "tensorforger/ComfyUI-Steppe",
+    "ver": "df0ab4ba218e5b7509a6c30ecf0db55a0b17ab83",
+    "Node name for S&R": "SteppeUpscaleLatent"
+   },
+   "widgets_values": [
+    true,
+    false,
+    0.9,
+    1,
+    0,
+    0,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "spatial": true,
+    "temporal": false,
+    "hff": 0.9,
+    "guidance": 1,
+    "steps": 0,
+    "seed": 0,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 910,
+   "type": "SteppeUpscaleLatent",
+   "pos": [
+    1900,
+    1000
+   ],
+   "size": [
+    400,
+    250
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "upscaler",
+     "name": "upscaler",
+     "type": "STEPPE_UPSCALER",
+     "link": 77
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "link": 79
+    },
+    {
+     "localized_name": "spatial",
+     "name": "spatial",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "spatial"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temporal",
+     "name": "temporal",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "temporal"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "hff",
+     "name": "hff",
+     "type": "FLOAT",
+     "widget": {
+      "name": "hff"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "guidance",
+     "name": "guidance",
+     "type": "FLOAT",
+     "widget": {
+      "name": "guidance"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      80
+     ]
+    }
+   ],
+   "title": "Steppe 2x again = 4x",
+   "properties": {
+    "aux_id": "tensorforger/ComfyUI-Steppe",
+    "ver": "df0ab4ba218e5b7509a6c30ecf0db55a0b17ab83",
+    "Node name for S&R": "SteppeUpscaleLatent"
+   },
+   "widgets_values": [
+    true,
+    false,
+    0.9,
+    1,
+    0,
+    0,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "spatial": true,
+    "temporal": false,
+    "hff": 0.9,
+    "guidance": 1,
+    "steps": 0,
+    "seed": 0,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 911,
+   "type": "VAEDecodeTiled",
+   "pos": [
+    2340,
+    1000
+   ],
+   "size": [
+    400,
+    160
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 80
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 81
+    },
+    {
+     "localized_name": "tile_size",
+     "name": "tile_size",
+     "type": "INT",
+     "widget": {
+      "name": "tile_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "overlap",
+     "name": "overlap",
+     "type": "INT",
+     "widget": {
+      "name": "overlap"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temporal_size",
+     "name": "temporal_size",
+     "type": "INT",
+     "widget": {
+      "name": "temporal_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temporal_overlap",
+     "name": "temporal_overlap",
+     "type": "INT",
+     "widget": {
+      "name": "temporal_overlap"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      83
+     ]
+    }
+   ],
+   "title": "Decode (Tiled = less VRAM)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "VAEDecodeTiled"
+   },
+   "widgets_values": [
+    1024,
+    64,
+    64,
+    8
+   ],
+   "widgets_values_named": {
+    "tile_size": 1024,
+    "overlap": 64,
+    "temporal_size": 64,
+    "temporal_overlap": 8
+   }
+  },
+  {
+   "id": 912,
+   "type": "ColorMatchV2",
+   "pos": [
+    2340,
+    1190
+   ],
+   "size": [
+    400,
+    150
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image_target",
+     "name": "image_target",
+     "type": "IMAGE",
+     "link": 83
+    },
+    {
+     "localized_name": "image_ref",
+     "name": "image_ref",
+     "type": "IMAGE",
+     "link": 82
+    },
+    {
+     "localized_name": "method",
+     "name": "method",
+     "type": "COMBO",
+     "widget": {
+      "name": "method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "multithread",
+     "name": "multithread",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "multithread"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      84
+     ]
+    }
+   ],
+   "title": "Color Match: fixes the tiled decode's colour shift",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "d3cfe21625e5170126ce06fbfcfe1d88108688c3",
+    "Node name for S&R": "ColorMatchV2"
+   },
+   "widgets_values": [
+    "mkl",
+    1,
+    true
+   ],
+   "widgets_values_named": {
+    "method": "mkl",
+    "strength": 1,
+    "multithread": true
+   }
+  },
+  {
+   "id": 913,
+   "type": "SaveImage",
+   "pos": [
+    2780,
+    1000
+   ],
+   "size": [
+    520,
+    830
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 84
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "Steppe 4x",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0"
+   },
+   "widgets_values": [
+    "MOSS-4K/steppe"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "MOSS-4K/steppe"
+   }
+  },
+  {
+   "id": 916,
+   "type": "UNETLoader",
+   "pos": [
+    20,
+    40
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      85
+     ]
+    }
+   ],
+   "title": "MOSS-Image SFT (int8 = smaller, bf16 = best)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "moss_image_sft_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "moss_image_sft_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "moss_image_sft_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 917,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    20,
+    180
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 85
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      88
+     ]
+    }
+   ],
+   "title": "4-step LoRA (strength 1.0, keep it)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "models": [
+     {
+      "name": "moss_sft_4step_rank_64_lora_comfyui.safetensors",
+      "url": "https://huggingface.co/lvladikov/MOSS-SFT-Distill-4step-LoRA/resolve/main/moss_sft_4step_rank_64_lora_comfyui.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "moss_sft_4step_rank_64_lora_comfyui.safetensors",
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "moss_sft_4step_rank_64_lora_comfyui.safetensors",
+    "strength_model": 1
+   }
+  },
+  {
+   "id": 918,
+   "type": "CLIPLoader",
+   "pos": [
+    20,
+    320
+   ],
+   "size": [
+    440,
+    130
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      86
+     ]
+    }
+   ],
+   "title": "MOSS text encoder (Qwen3.5 9B w4a8)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen3.5_9b_w4a8_gptq.safetensors",
+    "moss_image",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+    "type": "moss_image",
+    "device": "default"
+   }
+  },
+  {
+   "id": 919,
+   "type": "EmptyFlux2LatentImage",
+   "pos": [
+    520,
+    330
+   ],
+   "size": [
+    420,
+    130
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      94
+     ]
+    }
+   ],
+   "title": "Size (the LoRA's trained sizes: see Read me)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "EmptyFlux2LatentImage"
+   },
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 920,
+   "type": "RandomNoise",
+   "pos": [
+    520,
+    490
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "noise_seed",
+     "name": "noise_seed",
+     "type": "INT",
+     "widget": {
+      "name": "noise_seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "NOISE",
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      90
+     ]
+    }
+   ],
+   "title": "Seed",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    0,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 0,
+    "control_after_generate": "randomize"
+   }
+  },
+  {
+   "id": 921,
+   "type": "SaveImage",
+   "pos": [
+    520,
+    770
+   ],
+   "size": [
+    420,
+    470
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 97
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "MOSS image",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0"
+   },
+   "widgets_values": [
+    "MOSS-4K/t2i"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "MOSS-4K/t2i"
+   }
+  },
+  {
+   "id": 922,
+   "type": "CLIPTextEncode",
+   "pos": [
+    960,
+    40
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 86
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 87
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      89
+     ]
+    }
+   ],
+   "title": "Prompt -> MOSS",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   }
+  },
+  {
+   "id": 923,
+   "type": "BasicGuider",
+   "pos": [
+    960,
+    160
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 88
+    },
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 89
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "GUIDER",
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      91
+     ]
+    }
+   ],
+   "title": "CFG 1 (no negative pass)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "BasicGuider"
+   }
+  },
+  {
+   "id": 924,
+   "type": "KSamplerSelect",
+   "pos": [
+    960,
+    250
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SAMPLER",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      92
+     ]
+    }
+   ],
+   "title": "Sampler: euler",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler"
+   }
+  },
+  {
+   "id": 925,
+   "type": "ManualSigmas",
+   "pos": [
+    960,
+    340
+   ],
+   "size": [
+    420,
+    80
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "sigmas",
+     "name": "sigmas",
+     "type": "STRING",
+     "widget": {
+      "name": "sigmas"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SIGMAS",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      93
+     ]
+    }
+   ],
+   "title": "MOSS 4-step schedule (the LoRA's)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "ManualSigmas"
+   },
+   "widgets_values": [
+    "1.0, 0.91, 0.717, 0.024, 0.0"
+   ],
+   "widgets_values_named": {
+    "sigmas": "1.0, 0.91, 0.717, 0.024, 0.0"
+   }
+  },
+  {
+   "id": 926,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    960,
+    450
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "noise",
+     "name": "noise",
+     "type": "NOISE",
+     "link": 90
+    },
+    {
+     "localized_name": "guider",
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 91
+    },
+    {
+     "localized_name": "sampler",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 92
+    },
+    {
+     "localized_name": "sigmas",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 93
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 94
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      95
+     ]
+    },
+    {
+     "localized_name": "denoised_output",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": null
+    }
+   ],
+   "title": "MOSS: 4 steps",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 927,
+   "type": "VAEDecode",
+   "pos": [
+    960,
+    620
+   ],
+   "size": [
+    420,
+    50
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 95
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 96
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      97,
+      98
+     ]
+    }
+   ],
+   "title": "Decode",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.46.0",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 928,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    1030
+   ],
+   "size": [
+    440,
+    640
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Read me - files",
+   "properties": {},
+   "widgets_values": [
+    "## MOSS-Image 4-step + 4K - files\n| folder | file | size |\n|---|---|---|\n| diffusion_models | **moss_image_sft_int8_convrot** | 5.4 GB |\n| diffusion_models | moss_image_sft_bf16 (more VRAM, same look in our tests) | 10.2 GB |\n| loras | **moss_sft_4step_rank_64_lora_comfyui** | 0.6 GB |\n| text_encoders | **qwen3.5_9b_w4a8_gptq** | 7.3 GB |\n| vae | **flux2-vae_small** | 0.25 GB |\n| latent_upscale_models | **steppe_flux_2_200M_1step** | 0.39 GB |\n| latent_upscale_models | steppe_flux_2_20M_1step (lite) | 0.04 GB |\n| diffusion_models | pid_1.5_flux2_1024_to_4096_4step_int8_convrot (PiD) | 1.6 GB |\n| text_encoders | gemma_2_2b_it_elm_fp8_scaled (PiD) | 2.6 GB |\n\nMOSS + VAE: **Comfy-Org/MOSS-Image**. 4-step LoRA (the `_comfyui` file): **lvladikov/MOSS-SFT-Distill-4step-LoRA**. Steppe: **TensorForger/Steppe-Flux.2**. PiD + Gemma: **Comfy-Org/PixelDiT**. Custom nodes: ComfyUI-Steppe, ComfyUI-KJNodes (Color Match), rgthree (toggle panel). Update ComfyUI to the latest version (tested on 0.46.0).\nLicences: MOSS-Image and the LoRA = Apache-2.0, Steppe = MIT, PiD = NVIDIA License (non-commercial); read them on the model pages before you use them.\nWorkflow by TheLocalLab, built on lvladikov's 4-step workflows and TensorForger's Steppe example."
+   ],
+   "widgets_values_named": {
+    "text": "## MOSS-Image 4-step + 4K - files\n| folder | file | size |\n|---|---|---|\n| diffusion_models | **moss_image_sft_int8_convrot** | 5.4 GB |\n| diffusion_models | moss_image_sft_bf16 (more VRAM, same look in our tests) | 10.2 GB |\n| loras | **moss_sft_4step_rank_64_lora_comfyui** | 0.6 GB |\n| text_encoders | **qwen3.5_9b_w4a8_gptq** | 7.3 GB |\n| vae | **flux2-vae_small** | 0.25 GB |\n| latent_upscale_models | **steppe_flux_2_200M_1step** | 0.39 GB |\n| latent_upscale_models | steppe_flux_2_20M_1step (lite) | 0.04 GB |\n| diffusion_models | pid_1.5_flux2_1024_to_4096_4step_int8_convrot (PiD) | 1.6 GB |\n| text_encoders | gemma_2_2b_it_elm_fp8_scaled (PiD) | 2.6 GB |\n\nMOSS + VAE: **Comfy-Org/MOSS-Image**. 4-step LoRA (the `_comfyui` file): **lvladikov/MOSS-SFT-Distill-4step-LoRA**. Steppe: **TensorForger/Steppe-Flux.2**. PiD + Gemma: **Comfy-Org/PixelDiT**. Custom nodes: ComfyUI-Steppe, ComfyUI-KJNodes (Color Match), rgthree (toggle panel). Update ComfyUI to the latest version (tested on 0.46.0).\nLicences: MOSS-Image and the LoRA = Apache-2.0, Steppe = MIT, PiD = NVIDIA License (non-commercial); read them on the model pages before you use them.\nWorkflow by TheLocalLab, built on lvladikov's 4-step workflows and TensorForger's Steppe example."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 929,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    1700
+   ],
+   "size": [
+    440,
+    900
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Read me - speed, settings + low VRAM",
+   "properties": {},
+   "widgets_values": [
+    "## How it works\nType a prompt, pick a size, run. MOSS draws it in 4 steps, then the 4K groups make it 4x bigger: the same PiD and Steppe groups as the 4K-Upscale-PiD-Steppe workflow. Saved to output/MOSS-4K.\n- **Steppe 4x (on):** two 1-step latent upscalers (2x each) on the MOSS image. The lightest on VRAM (MIT licence), the most texture.\n- **PiD 4x (off):** NVIDIA's pixel diffusion decoder redraws the image at 4x in 4 steps. Best on faces, skin, fur and feathers; slower and it needs more VRAM. Turn it on in the toggle panel.\n\n## Speed (tested, RTX 4000 Ada 20 GB, 1024 x 1024)\n- **MOSS, 4 steps:** about 4 s per 1024 x 1024 image (int8).\n- **+ Steppe 4x (200M):** about 44-50 s for the whole run, peak ~12.5 GB. 20M lite: about 28 s.\n- **+ PiD 4x:** about 50-58 s for the whole run (on a 20 GB card ComfyUI keeps every model loaded, so it fills the card).\n- Both on: about 90-97 s. Color Match is included. The first run after starting ComfyUI is slower (it loads the models).\n\n## Settings\n- **4-step LoRA:** keep strength 1.0, euler, CFG 1 and the Manual Sigmas as set. 6 steps: `1.0, 0.953, 0.883, 0.771, 0.562, 0.024, 0.0`, 8 steps: `1.0, 0.968, 0.926, 0.871, 0.791, 0.671, 0.463, 0.024, 0.0`.\n- **The LoRA's 12 trained sizes:** square 1024 x 1024, 1280 x 1280, 1440 x 1440; wide 768 x 512, 1024 x 768, 1280 x 960, 1440 x 1280, 1824 x 1024; tall 512 x 768, 768 x 1024, 960 x 1280, 1024 x 1824.\n- **Color Match** keeps the MOSS image's colours: VAE Decode (Tiled) shifts colours and PiD runs a bit darker. Strength 0 = the raw result.\n- **PiD degrade_sigma** (0.3, in PiD Conditioning): lets PiD draw in more detail (sharper eyes, lashes, hair, fur). 0 = the most faithful; above ~0.5 it starts to smooth skin.\n- **Steppe hff** (0.9): the amount of fine detail; 0.95 = a touch crisper, lower for anime / flat art.\n\n## Low VRAM (tested by capping the VRAM on a 20 GB card)\n- **12 GB:** Steppe 54-71 s, peak ~11.7 GB. PiD ~51 s, peak ~11.4 GB.\n- **8 GB:** Steppe 200M 50-58 s, peak ~8-8.8 GB. Steppe 20M ~38 s. PiD (2048-px windows) ~58 s, peak ~7.8 GB. Same pictures as on the full card.\n- ComfyUI used up to ~9 GB of system RAM."
+   ],
+   "widgets_values_named": {
+    "text": "## How it works\nType a prompt, pick a size, run. MOSS draws it in 4 steps, then the 4K groups make it 4x bigger: the same PiD and Steppe groups as the 4K-Upscale-PiD-Steppe workflow. Saved to output/MOSS-4K.\n- **Steppe 4x (on):** two 1-step latent upscalers (2x each) on the MOSS image. The lightest on VRAM (MIT licence), the most texture.\n- **PiD 4x (off):** NVIDIA's pixel diffusion decoder redraws the image at 4x in 4 steps. Best on faces, skin, fur and feathers; slower and it needs more VRAM. Turn it on in the toggle panel.\n\n## Speed (tested, RTX 4000 Ada 20 GB, 1024 x 1024)\n- **MOSS, 4 steps:** about 4 s per 1024 x 1024 image (int8).\n- **+ Steppe 4x (200M):** about 44-50 s for the whole run, peak ~12.5 GB. 20M lite: about 28 s.\n- **+ PiD 4x:** about 50-58 s for the whole run (on a 20 GB card ComfyUI keeps every model loaded, so it fills the card).\n- Both on: about 90-97 s. Color Match is included. The first run after starting ComfyUI is slower (it loads the models).\n\n## Settings\n- **4-step LoRA:** keep strength 1.0, euler, CFG 1 and the Manual Sigmas as set. 6 steps: `1.0, 0.953, 0.883, 0.771, 0.562, 0.024, 0.0`, 8 steps: `1.0, 0.968, 0.926, 0.871, 0.791, 0.671, 0.463, 0.024, 0.0`.\n- **The LoRA's 12 trained sizes:** square 1024 x 1024, 1280 x 1280, 1440 x 1440; wide 768 x 512, 1024 x 768, 1280 x 960, 1440 x 1280, 1824 x 1024; tall 512 x 768, 768 x 1024, 960 x 1280, 1024 x 1824.\n- **Color Match** keeps the MOSS image's colours: VAE Decode (Tiled) shifts colours and PiD runs a bit darker. Strength 0 = the raw result.\n- **Steppe hff** (0.9): the amount of fine detail; 0.95 = a touch crisper, lower for anime / flat art.\n\n## Low VRAM (tested by capping the VRAM on a 20 GB card)\n- **12 GB:** Steppe 54-71 s, peak ~11.7 GB. PiD ~51 s, peak ~11.4 GB.\n- **8 GB:** Steppe 200M 50-58 s, peak ~8-8.8 GB. Steppe 20M ~38 s. PiD (2048-px windows) ~58 s, peak ~7.8 GB. Same pictures as on the full card.\n- ComfyUI used up to ~9 GB of system RAM."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   36,
+   23,
+   0,
+   51,
+   1,
+   "VAE"
+  ],
+  [
+   41,
+   101,
+   0,
+   102,
+   0,
+   "CLIP"
+  ],
+  [
+   43,
+   102,
+   0,
+   103,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   44,
+   100,
+   0,
+   105,
+   0,
+   "MODEL"
+  ],
+  [
+   47,
+   100,
+   0,
+   108,
+   0,
+   "MODEL"
+  ],
+  [
+   49,
+   102,
+   0,
+   110,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   50,
+   51,
+   0,
+   110,
+   1,
+   "LATENT"
+  ],
+  [
+   51,
+   9,
+   1,
+   111,
+   0,
+   "INT"
+  ],
+  [
+   52,
+   15,
+   1,
+   111,
+   1,
+   "INT"
+  ],
+  [
+   53,
+   108,
+   0,
+   112,
+   0,
+   "MODEL"
+  ],
+  [
+   54,
+   110,
+   0,
+   112,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   55,
+   103,
+   0,
+   112,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   56,
+   104,
+   0,
+   112,
+   3,
+   "SAMPLER"
+  ],
+  [
+   57,
+   105,
+   0,
+   112,
+   4,
+   "SIGMAS"
+  ],
+  [
+   58,
+   111,
+   0,
+   112,
+   5,
+   "LATENT"
+  ],
+  [
+   59,
+   112,
+   0,
+   113,
+   0,
+   "LATENT"
+  ],
+  [
+   60,
+   106,
+   0,
+   113,
+   1,
+   "VAE"
+  ],
+  [
+   48,
+   107,
+   1,
+   108,
+   7,
+   "INT"
+  ],
+  [
+   67,
+   10,
+   0,
+   102,
+   1,
+   "STRING"
+  ],
+  [
+   69,
+   906,
+   0,
+   903,
+   0,
+   "IMAGE"
+  ],
+  [
+   70,
+   906,
+   0,
+   51,
+   0,
+   "IMAGE"
+  ],
+  [
+   73,
+   906,
+   0,
+   908,
+   1,
+   "IMAGE"
+  ],
+  [
+   74,
+   113,
+   0,
+   908,
+   0,
+   "IMAGE"
+  ],
+  [
+   75,
+   908,
+   0,
+   61,
+   0,
+   "IMAGE"
+  ],
+  [
+   76,
+   905,
+   0,
+   909,
+   0,
+   "STEPPE_UPSCALER"
+  ],
+  [
+   77,
+   905,
+   0,
+   910,
+   0,
+   "STEPPE_UPSCALER"
+  ],
+  [
+   78,
+   51,
+   0,
+   909,
+   1,
+   "LATENT"
+  ],
+  [
+   79,
+   909,
+   0,
+   910,
+   1,
+   "LATENT"
+  ],
+  [
+   80,
+   910,
+   0,
+   911,
+   0,
+   "LATENT"
+  ],
+  [
+   81,
+   23,
+   0,
+   911,
+   1,
+   "VAE"
+  ],
+  [
+   82,
+   906,
+   0,
+   912,
+   1,
+   "IMAGE"
+  ],
+  [
+   83,
+   911,
+   0,
+   912,
+   0,
+   "IMAGE"
+  ],
+  [
+   84,
+   912,
+   0,
+   913,
+   0,
+   "IMAGE"
+  ],
+  [
+   71,
+   903,
+   0,
+   9,
+   0,
+   "INT"
+  ],
+  [
+   72,
+   903,
+   1,
+   15,
+   0,
+   "INT"
+  ],
+  [
+   45,
+   9,
+   1,
+   107,
+   0,
+   "INT"
+  ],
+  [
+   46,
+   15,
+   1,
+   107,
+   1,
+   "INT"
+  ],
+  [
+   85,
+   916,
+   0,
+   917,
+   0,
+   "MODEL"
+  ],
+  [
+   86,
+   918,
+   0,
+   922,
+   0,
+   "CLIP"
+  ],
+  [
+   87,
+   10,
+   0,
+   922,
+   1,
+   "STRING"
+  ],
+  [
+   88,
+   917,
+   0,
+   923,
+   0,
+   "MODEL"
+  ],
+  [
+   89,
+   922,
+   0,
+   923,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   90,
+   920,
+   0,
+   926,
+   0,
+   "NOISE"
+  ],
+  [
+   91,
+   923,
+   0,
+   926,
+   1,
+   "GUIDER"
+  ],
+  [
+   92,
+   924,
+   0,
+   926,
+   2,
+   "SAMPLER"
+  ],
+  [
+   93,
+   925,
+   0,
+   926,
+   3,
+   "SIGMAS"
+  ],
+  [
+   94,
+   919,
+   0,
+   926,
+   4,
+   "LATENT"
+  ],
+  [
+   95,
+   926,
+   0,
+   927,
+   0,
+   "LATENT"
+  ],
+  [
+   96,
+   23,
+   0,
+   927,
+   1,
+   "VAE"
+  ],
+  [
+   97,
+   927,
+   0,
+   921,
+   0,
+   "IMAGE"
+  ],
+  [
+   98,
+   927,
+   0,
+   906,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 13,
+   "title": "1. Models",
+   "bounding": [
+    0,
+    -40,
+    480,
+    2680
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 14,
+   "title": "2. Prompt + MOSS image (4 steps)",
+   "bounding": [
+    500,
+    -40,
+    900,
+    1300
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 15,
+   "title": "3. PiD 4x - best for people and animals",
+   "bounding": [
+    1440,
+    -40,
+    1880,
+    920
+   ],
+   "color": "#444",
+   "flags": {}
+  },
+  {
+   "id": 16,
+   "title": "4. Steppe 4x - less VRAM, most texture",
+   "bounding": [
+    1440,
+    920,
+    1880,
+    930
+   ],
+   "color": "#444",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.4,
+   "offset": [
+    2120,
+    60
+   ]
+  }
+ },
+ "version": 0.4
+}

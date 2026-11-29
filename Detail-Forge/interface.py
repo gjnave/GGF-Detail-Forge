@@ -1,0 +1,144 @@
+"""Standalone local interface. Generation runs in an isolated, cancellable worker."""
+import base64
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+
+ROOT=Path(__file__).resolve().parent
+os.environ.update(GRADIO_ANALYTICS_ENABLED='False',GRADIO_TEMP_DIR=str(ROOT/'cache/uploads'),HF_HOME=str(ROOT/'cache/hf'))
+import gradio as gr
+from download_models import MANIFEST, required_models, missing
+
+IMAGE='Upscale a picture'
+TEXT='Generate with MOSS'
+SIZES={'Full detail · 1 MP base':1.0,'Preview · 0.25 MP base':0.25,'Quick check · 0.0625 MP base':0.0625}
+lock=threading.Lock()
+active=None
+cancelled=None
+
+def model_status(mode, engine):
+    names = required_models(mode == TEXT, engine)
+    pending = missing(names)
+    if not pending:
+        return f'All {len(names)} workflow model files are present.'
+    size = sum(MANIFEST[name]['size'] for name in pending) / 1024**3
+    return f'{len(pending)} workflow model files to install ({size:.2f} GiB).'
+
+def install_models(mode, engine):
+    args = [sys.executable, '-u', str(ROOT/'download_models.py'), '--engine', engine]
+    if mode == TEXT:
+        args.append('--moss')
+    yield 'Checking workflow models�'
+    with subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          encoding='utf-8', errors='replace') as proc:
+        last = ''
+        for line in proc.stdout:
+            last = line.strip()
+            if last:
+                yield last
+        if proc.wait():
+            raise gr.Error('Model installation stopped. ' + last)
+    yield 'Workflow models verified. Ready to generate.'
+
+def stop():
+    global cancelled
+    with lock:
+        if active is None or active.poll() is not None: return 'Ready'
+        cancelled=active
+        active.terminate()
+    return 'Stopping worker…'
+
+def generate(mode,image,prompt,engine,size,seed,match):
+    global active, cancelled
+    if mode==IMAGE and not image: raise gr.Error('Choose a picture first.')
+    if mode==TEXT and not (prompt or '').strip(): raise gr.Error('Describe the picture you want MOSS to create.')
+    if size not in SIZES or mode not in (IMAGE,TEXT) or engine not in ('Steppe','PiD','Both'): raise gr.Error('Invalid workflow settings.')
+    if missing(required_models(mode == TEXT, engine)):
+        raise gr.Error('Click Install workflow models before generating.')
+    if seed is None or int(seed)!=seed or not 0<=seed<=2**32-1: raise gr.Error('Choose a whole seed from 0 to 4294967295.')
+    args=[sys.executable,'-u',str(ROOT/'worker.py'),'--prompt',prompt or '', '--seed',str(int(seed)),
+          '--engine',engine,'--megapixels',str(SIZES[size])]
+    if mode==IMAGE: args.extend(['--image',str(Path(image).resolve())])
+    if not match: args.append('--no-color-match')
+    folder=ROOT/'logs'
+    folder.mkdir(exist_ok=True)
+    logpath=folder/f'job-{time.time_ns()}.log'
+    with lock:
+        if active and active.poll() is None: raise gr.Error('A job is already running.')
+        proc=subprocess.Popen(args,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,
+                              encoding='utf-8',errors='replace',env={**os.environ,'PYTHONUTF8':'1'})
+        active=proc
+    try:
+        yield 'Starting GPU worker…',[],[]
+        report=None
+        with logpath.open('w',encoding='utf-8') as log:
+            for line in proc.stdout:
+                log.write(line); log.flush()
+                if line.startswith('STAGE '):yield line[6:].strip(),[],[]
+                if line.startswith('RESULT '):report=json.loads(line[7:])
+        code=proc.wait()
+        if cancelled is proc:
+            yield 'Cancelled. GPU worker stopped.',[],[]
+            return
+        if code or report is None:
+            tail=logpath.read_text('utf-8').strip().splitlines()
+            raise gr.Error('Worker stopped. '+(tail[-1][:250] if tail else '')+' | '+str(logpath))
+        outputs=[Path(p) for p in report['outputs']]
+        base=outputs[0].parent/'MOSS-base.png'
+        pictures=([base] if base.is_file() else [])+outputs
+        yield (f'Finished in {report["seconds"]:.1f}s · {outputs[0].parent}',
+               [(str(p),p.stem) for p in pictures], [str(p) for p in pictures])
+    finally:
+        with lock:
+            if proc.poll() is None: proc.terminate()
+            proc.wait()
+            if active is proc: active=None
+            if cancelled is proc: cancelled=None
+
+def build():
+    art=base64.b64encode((ROOT/'assets/ggf-brain-logo.png').read_bytes()).decode()
+    try:
+        gpu=subprocess.check_output(['nvidia-smi','--query-gpu=memory.total','--format=csv,noheader,nounits'],text=True,timeout=5)
+        capacity=f'{int(gpu.splitlines()[0])/1024:.1f} GB'
+    except (OSError,ValueError,subprocess.SubprocessError): capacity='GPU memory unavailable'
+    with gr.Blocks(title='Detail Forge | Get Going Fast') as ui:
+        gr.HTML(f'<header class="hero"><div><b>GET GOING FAST · LOCAL AI</b><h1>Detail Forge</h1><p>Upscale a picture or create one from a prompt.</p><span>Running mode: NVIDIA CUDA · {capacity}</span><p><a href="https://getgoingfast.pro">GetGoingFast.pro ↗</a>　<a href="https://youtube.com/@TheAIHobbyGuy">TheAIHobbyGuy on YouTube ↗</a></p></div><strong>Your Time Is Limited.<br><b>Get Going Fast.</b></strong><img alt="Get Going Fast" src="data:image/png;base64,{art}"></header>')
+        with gr.Row():
+            with gr.Column():
+                mode=gr.Radio([IMAGE,TEXT],value=IMAGE,label='Workflow')
+                img=gr.Image(label='Source picture',type='filepath',sources=['upload','clipboard'],format='png')
+                prompt=gr.Textbox(label='Scene description',placeholder='Describe the image for PiD or enter a MOSS prompt.',lines=2)
+                engine=gr.Radio(['Steppe','PiD','Both'],value='Steppe',label='Upscaler')
+                models_info=gr.Textbox(label='Workflow models', value=model_status(IMAGE,'Steppe'), interactive=False)
+                get_models=gr.Button('Install workflow models')
+                scale=gr.Dropdown(list(SIZES),value=next(iter(SIZES)),label='Working resolution')
+                match=gr.Checkbox(label='Match source colors (MKL)',value=True)
+                seed=gr.Number(label='Generation seed',value=0,precision=0)
+                with gr.Row():
+                    go=gr.Button('Generate',variant='primary')
+                    halt=gr.Button('Stop')
+            with gr.Column():
+                status=gr.Textbox(label='Progress',value='Ready',interactive=False)
+                gallery=gr.Gallery(label='Results',columns=2,height=420,object_fit='contain')
+                files=gr.File(label='Save full-resolution PNGs',file_count='multiple',interactive=False)
+        gr.Markdown('Full detail uses a roughly one-megapixel base and enlarges each side four times. PiD uses NVIDIA research-licensed weights. Outputs and logs stay in the app folder.')
+        mode.change(lambda m:gr.update(visible=m==IMAGE),mode,img,queue=False)
+        for control in (mode, engine):
+            control.change(model_status,[mode,engine],models_info,queue=False)
+        get_models.click(install_models,[mode,engine],models_info,api_name='install_models')
+        go.click(generate,[mode,img,prompt,engine,scale,seed,match],[status,gallery,files],api_name='generate')
+        halt.click(stop,outputs=status,queue=False)
+    return ui
+
+CSS=""".hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;border:1px solid #456584;border-radius:16px;background:linear-gradient(120deg,#172f4b,#0b1728);color:#eff4ff}.hero b,.hero h1,.hero a{color:#f5b942!important}.hero h1{font-size:38px!important;margin:4px 0!important}.hero p{color:#eff4ff;margin:7px 0}.hero strong{font-size:23px}.hero img{width:150px;height:150px}.hero span{border:1px solid #f5b942;border-radius:12px;padding:2px 8px;color:#f5b942}@media(max-width:650px){.hero{flex-wrap:wrap}.hero img{width:65px;height:65px}.hero strong{font-size:16px}}"""
+if __name__=='__main__':
+    import webbrowser
+    ui=build()
+    _,url,_=ui.queue(max_size=4).launch(server_name='127.0.0.1',share=False,inbrowser=False,
+        prevent_thread_lock=True,allowed_paths=[str(ROOT/'outputs')],css=CSS,theme=gr.themes.Soft(primary_hue='amber'),footer_links=[],ssr_mode=False)
+    if not os.getenv('GGF_UNATTENDED'):webbrowser.open(url+'?__theme=dark')
+    ui.block_thread()
