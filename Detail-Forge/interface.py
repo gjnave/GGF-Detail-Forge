@@ -32,7 +32,7 @@ def install_models(mode, engine):
     args = [sys.executable, '-u', str(ROOT/'download_models.py'), '--engine', engine]
     if mode == TEXT:
         args.append('--moss')
-    yield 'Checking workflow models…'
+    yield 'Checking workflow models...'
     with subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           encoding='utf-8', errors='replace') as proc:
         last = ''

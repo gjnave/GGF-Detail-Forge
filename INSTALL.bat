@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-set "HASH=6310ca70616a5afcc870893b07a464d2a6f641d7a58e5c02deb24a98176af335"
+set "HASH=2d7bf6620fbc8ab3cb296e181d6ef3b7fc40191b43e87be5ce345459758dc7d7"
 set "ARCHIVE=runtime\source-%HASH%.zip"
 if not exist runtime mkdir runtime
 if exist "%ARCHIVE%" (
