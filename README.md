@@ -11,7 +11,7 @@ Detail Forge runs two image workflows from The Local Lab on your Windows PC. Ups
 ## Install and launch
 
 1. Extract the lightweight installer ZIP into a writable folder. Run INSTALL.bat. It downloads the pinned app source from GitHub or Codeberg, checks its SHA-256, then sets up a private Python and CUDA runtime.
-2. Open RUN.bat. Choose a workflow and upscaler and click **Install workflow models** inside the app. The app displays the download size, resumes partial downloads and verifies SHA-256. Switching workflows reuses shared models.
+2. Open RUN.bat. Choose a workflow and upscaler. If files are missing, Detail Forge opens **Admin** and highlights **Download models**. Once installed, open **Create**. Use **Verify models** in Admin to check existing files. The app displays the download size, resumes partial downloads and verifies SHA-256. Switching workflows reuses shared models.
 3. On 64-bit Windows, use an NVIDIA GPU with a CUDA 12.8-compatible driver. Allow about 40 GiB for the runtime, caches and all workflows. Installing every model uses 16.94 GiB for weights. Once your chosen models are installed, generation works offline.
 
 ## Make an image

@@ -20,13 +20,39 @@ lock=threading.Lock()
 active=None
 cancelled=None
 
-def model_status(mode, engine):
+def setup_state(mode, engine):
     names = required_models(mode == TEXT, engine)
     pending = missing(names)
-    if not pending:
-        return f'All {len(names)} workflow model files are present.'
-    size = sum(MANIFEST[name]['size'] for name in pending) / 1024**3
-    return f'{len(pending)} workflow model files to install ({size:.2f} GiB).'
+    if pending:
+        size = sum(MANIFEST[name]["size"] for name in pending) / 1024**3
+        notice = (
+            '<section class="model-note needed" role="status">'
+            '<strong>L/iZ · Model setup required</strong>'
+            f'<p>{engine} · {len(pending)} of {len(names)} files to download ({size:.2f} GiB).</p>'
+            '<p>Choose <b>Download models</b> below, then open Create. '
+            'Interrupted downloads resume when you try again.</p></section>'
+        )
+    else:
+        notice = (
+            '<section class="model-note ready" role="status">'
+            f'<strong>Installed · {engine}</strong><p>All {len(names)} files are present. '
+            'Open Create to start.</p></section>'
+        )
+    return (
+        gr.update(selected="admin" if pending else "create"),
+        notice,
+        gr.update(value="Download models" if pending else "Verify models"),
+        gr.update(interactive=not pending),
+        gr.update(visible=bool(pending)),
+    )
+
+
+def opening_state():
+    engine = "Steppe"
+    if missing(required_models(False, engine)) and not missing(required_models(False, "PiD")):
+        engine = "PiD"
+    return engine, *setup_state(IMAGE, engine)
+
 
 def install_models(mode, engine):
     args = [sys.executable, '-u', str(ROOT/'download_models.py'), '--engine', engine]
@@ -58,7 +84,7 @@ def generate(mode,image,prompt,engine,size,seed,match):
     if mode==TEXT and not (prompt or '').strip(): raise gr.Error('Describe the picture you want MOSS to create.')
     if size not in SIZES or mode not in (IMAGE,TEXT) or engine not in ('Steppe','PiD','Both'): raise gr.Error('Invalid workflow settings.')
     if missing(required_models(mode == TEXT, engine)):
-        raise gr.Error('Click Install workflow models before generating.')
+        raise gr.Error('Open Admin and choose Download models before generating.')
     if seed is None or int(seed)!=seed or not 0<=seed<=2**32-1: raise gr.Error('Choose a whole seed from 0 to 4294967295.')
     args=[sys.executable,'-u',str(ROOT/'worker.py'),'--prompt',prompt or '', '--seed',str(int(seed)),
           '--engine',engine,'--megapixels',str(SIZES[size])]
@@ -107,34 +133,61 @@ def build():
     except (OSError,ValueError,subprocess.SubprocessError): capacity='GPU memory unavailable'
     with gr.Blocks(title='Detail Forge | Get Going Fast') as ui:
         gr.HTML(f'<header class="hero"><div><b>GET GOING FAST · LOCAL AI</b><h1>Detail Forge</h1><p>Upscale a picture or create one from a prompt.</p><span>Running mode: NVIDIA CUDA · {capacity}</span><p><a href="https://getgoingfast.pro">GetGoingFast.pro ↗</a>　<a href="https://youtube.com/@TheAIHobbyGuy">TheAIHobbyGuy on YouTube ↗</a></p></div><strong>Your Time Is Limited.<br><b>Get Going Fast.</b></strong><img alt="Get Going Fast" src="data:image/png;base64,{art}"></header>')
+        first_engine, initial_tab, notice, action, initial_go, hint = opening_state()
         with gr.Row():
-            with gr.Column():
-                mode=gr.Radio([IMAGE,TEXT],value=IMAGE,label='Workflow')
-                img=gr.Image(label='Source picture',type='filepath',sources=['upload','clipboard'],format='png')
-                prompt=gr.Textbox(label='Scene description',placeholder='Describe the image for PiD or enter a MOSS prompt.',lines=2)
-                engine=gr.Radio(['Steppe','PiD','Both'],value='Steppe',label='Upscaler')
-                models_info=gr.Textbox(label='Workflow models', value=model_status(IMAGE,'Steppe'), interactive=False)
-                get_models=gr.Button('Install workflow models')
-                scale=gr.Dropdown(list(SIZES),value=next(iter(SIZES)),label='Working resolution')
-                match=gr.Checkbox(label='Match source colors (MKL)',value=True)
-                seed=gr.Number(label='Generation seed',value=0,precision=0)
+            mode = gr.Radio([IMAGE, TEXT], value=IMAGE, label="Workflow")
+            engine = gr.Radio(["Steppe", "PiD", "Both"], value=first_engine, label="Upscaler")
+        with gr.Tabs(selected=initial_tab["selected"]) as tabs:
+            with gr.Tab("Create", id="create"):
+                setup_hint = gr.Markdown("**Open Admin and choose Download models for this workflow.**", visible=hint["visible"])
                 with gr.Row():
-                    go=gr.Button('Generate',variant='primary')
-                    halt=gr.Button('Stop')
-            with gr.Column():
-                status=gr.Textbox(label='Progress',value='Ready',interactive=False)
-                gallery=gr.Gallery(label='Results',columns=2,height=420,object_fit='contain')
-                files=gr.File(label='Save full-resolution PNGs',file_count='multiple',interactive=False)
-        gr.Markdown('Full detail uses a roughly one-megapixel base and enlarges each side four times. PiD uses NVIDIA research-licensed weights. Outputs and logs stay in the app folder.')
-        mode.change(lambda m:gr.update(visible=m==IMAGE),mode,img,queue=False)
+                    with gr.Column():
+                        img=gr.Image(label='Source picture',type='filepath',sources=['upload','clipboard'],format='png')
+                        prompt=gr.Textbox(label='Scene description',placeholder='Describe the image for PiD or enter a MOSS prompt.',lines=2)
+                        scale=gr.Dropdown(list(SIZES),value=next(iter(SIZES)),label='Working resolution')
+                        match=gr.Checkbox(label='Match source colors (MKL)',value=True)
+                        seed=gr.Number(label='Generation seed',value=0,precision=0)
+                        with gr.Row():
+                            go=gr.Button('Generate',variant='primary',interactive=initial_go['interactive'],elem_id='forge-generate')
+                            halt=gr.Button('Stop')
+                    with gr.Column():
+                        status=gr.Textbox(label='Progress',value='Ready',interactive=False)
+                        gallery=gr.Gallery(label='Results',columns=2,height=420,object_fit='contain')
+                        files=gr.File(label='Save full-resolution PNGs',file_count='multiple',interactive=False)
+                gr.Markdown('Full detail uses a roughly one-megapixel base and enlarges each side four times. PiD uses NVIDIA research-licensed weights. Outputs and logs stay in the app folder.')
+            with gr.Tab("Admin", id="admin"):
+                models_info = gr.HTML(notice)
+                get_models = gr.Button(action["value"], variant="primary", elem_id="model-action")
+                progress = gr.Textbox(label="Download and verification progress", interactive=False)
+        controls = [tabs, models_info, get_models, go, setup_hint]
+        ui.load(opening_state, outputs=[engine, *controls], queue=False)
+        mode.change(lambda m: gr.update(visible=m == IMAGE), mode, img, queue=False)
+
+        def select_workflow(workflow, upscaler):
+            tab, *state = setup_state(workflow, upscaler)
+            return (tab if tab["selected"] == "admin" else gr.skip()), *state, ""
+
         for control in (mode, engine):
-            control.change(model_status,[mode,engine],models_info,queue=False)
-        get_models.click(install_models,[mode,engine],models_info,api_name='install_models')
+            control.input(select_workflow, [mode, engine], [*controls, progress], queue=False)
+
+        def refresh_models(workflow, upscaler):
+            return setup_state(workflow, upscaler)[1:]
+
+        install = get_models.click(install_models, [mode, engine], progress, api_name="install_models")
+        install.then(refresh_models, [mode, engine], controls[1:], queue=False)
         go.click(generate,[mode,img,prompt,engine,scale,seed,match],[status,gallery,files],api_name='generate')
         halt.click(stop,outputs=status,queue=False)
     return ui
 
 CSS=""".hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;border:1px solid #456584;border-radius:16px;background:linear-gradient(120deg,#172f4b,#0b1728);color:#eff4ff}.hero b,.hero h1,.hero a{color:#f5b942!important}.hero h1{font-size:38px!important;margin:4px 0!important}.hero p{color:#eff4ff;margin:7px 0}.hero strong{font-size:23px}.hero img{width:150px;height:150px}.hero span{border:1px solid #f5b942;border-radius:12px;padding:2px 8px;color:#f5b942}@media(max-width:650px){.hero{flex-wrap:wrap}.hero img{width:65px;height:65px}.hero strong{font-size:16px}}"""
+CSS += """
+.model-note{padding:16px 20px;border-radius:12px;background:#11243b;color:#eff4ff;border-left:5px solid}
+.model-note p{margin:6px 0 0;color:#eff4ff}
+.model-note.needed{border-color:#f5b942}.needed strong,.needed b{color:#f5b942}
+.model-note.ready{border-color:#58de9c}.ready strong{color:#58de9c}
+#model-action,#forge-generate{background:#f5b942;color:#091425;font-weight:700}
+#forge-generate:disabled{opacity:.55}
+"""
 if __name__=='__main__':
     import webbrowser
     ui=build()
