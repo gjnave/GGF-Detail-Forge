@@ -1,4 +1,4 @@
-[![GGF Detail Forge image generation and upscaling](assets/detail-forge.jpg)](https://getgoingfast.pro/tools/detail-forge/)
+[![GGF Detail Forge image generation and upscaling](https://raw.githubusercontent.com/gjnave/GGF-Detail-Forge/main/assets/detail-forge.jpg)](https://getgoingfast.pro/tools/detail-forge/)
 
 # GGF Detail Forge
 
@@ -7,6 +7,8 @@
 [Explore the GGF tools directory](https://getgoingfast.pro/tools/) · [The AI Hobby Guy on YouTube](https://youtube.com/@theaihobbyguy)
 
 Detail Forge runs two image workflows from The Local Lab on your Windows PC. Upscale an existing picture, or describe a scene and let MOSS generate the starting image. Choose Steppe, PiD, or Both to compare their results.
+
+**Update an existing installation** by closing Detail Forge, extracting the latest installer ZIP beside your existing Detail-Forge folder, and running UPDATE.bat. Your models and outputs stay in place.
 
 ## Install and launch
 
@@ -17,6 +19,8 @@ Detail Forge runs two image workflows from The Local Lab on your Windows PC. Ups
 ## Make an image
 
 For a photo, choose **Upscale a picture** and drop your file into **Source picture**. For text-to-image, choose **Generate with MOSS** and describe your scene. Pick an upscaler and click **Generate**. Steppe runs two consecutive 2× passes. PiD uses a four-step diffusion process and can use the scene description. Both saves separate PNGs. The seed controls MOSS and PiD. Steppe uses the source workflow’s fixed sampling settings.
+
+MOSS offers square, landscape and portrait presets at three resolutions, or custom base dimensions in multiples of 16 pixels. Create shows the base and final dimensions. The seed defaults to -1 for a new random draw each run. Copy the seed shown in Progress to repeat a run.
 
 Full detail prepares a roughly one-megapixel base, then multiplies each base dimension by four. A square base produces 4096 × 4096. Existing photos keep their aspect ratio subject to model rounding. Preview sizes reduce the base pixel count. Match source colors applies MKL color matching. Stop ends the active GPU worker.
 
