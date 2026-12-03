@@ -26,9 +26,12 @@ def main():
     parser.add_argument('--prompt',default='')
     parser.add_argument('--engine',choices=['Steppe','PiD','Both'],default='Steppe')
     parser.add_argument('--seed',type=int,default=0)
+    parser.add_argument('--moss-size', type=int, nargs=2, metavar=('WIDTH','HEIGHT'))
     parser.add_argument('--megapixels',type=float,choices=[0.0625,0.25,1.0],default=1.0)
     parser.add_argument('--no-color-match',action='store_true')
     args=parser.parse_args()
+    if args.moss_size and any(n < 16 or n % 16 for n in args.moss_size):
+        parser.error('MOSS dimensions must be positive multiples of 16.')
     if not args.image and not args.prompt.strip(): parser.error('Enter a prompt to generate a base image.')
     if not 0<=args.seed<=2**32-1: parser.error('Seed must be between 0 and 4294967295.')
     workflow=next((ROOT/'workflows').glob(('4K-' if args.image else 'MOSS-')+'*.json'))
@@ -57,8 +60,8 @@ def main():
         latent=encoded
         for num,node in enumerate((909,910),1):
             stage(f'Steppe latent upscale {num}/2')
-            spatial,temporal,hff,guidance,steps,seed,_=w[node]
-            latent=SteppeUpscaleLatent().upscale(up,latent,spatial,temporal,hff,guidance,steps,seed)[0]
+            spatial,temporal,hff,guidance,steps,_,_=w[node]
+            latent=SteppeUpscaleLatent().upscale(up,latent,spatial,temporal,hff,guidance,steps,args.seed)[0]
         stage('Tiled VAE decode')
         return nodes.VAEDecodeTiled().decode(vae,latent,*w[911])[0]
     def pid():
@@ -83,7 +86,8 @@ def main():
         guider=sam.BasicGuider.execute(model,cond)[0]
         noise=sam.RandomNoise.execute(args.seed)[0]
         sigmas=sam.ManualSigmas.execute(w[925][0])[0]
-        latent=EmptyFlux2LatentImage.execute(*w[919])[0]
+        moss_width, moss_height = args.moss_size or w[919][:2]
+        latent=EmptyFlux2LatentImage.execute(moss_width, moss_height, w[919][2])[0]
         sample=sam.SamplerCustomAdvanced.execute(noise,guider,sam.KSamplerSelect.execute(w[924][0])[0],sigmas,latent)[0]
         return nodes.VAEDecode().decode(vae,sample)[0]
     start=time.monotonic()
@@ -97,9 +101,12 @@ def main():
             save(src,folder/'MOSS-base.png')
             mm.unload_all_models()
         h0,w0=src.shape[1:3]
-        factor=math.sqrt(args.megapixels*1024**2/(h0*w0))
-        width,height=(max(16,round(dim*factor/16)*16) for dim in (w0,h0))
-        src=comfy.utils.common_upscale(src.movedim(-1,1),width,height,'lanczos','disabled').movedim(1,-1)
+        if args.moss_size and not args.image:
+            width, height = args.moss_size
+        else:
+            factor=math.sqrt(args.megapixels*1024**2/(h0*w0))
+            width,height=(max(16,round(dim*factor/16)*16) for dim in (w0,h0))
+            src=comfy.utils.common_upscale(src.movedim(-1,1),width,height,'lanczos','disabled').movedim(1,-1)
         stage(f'Encoding {width} × {height} base')
         encoded=nodes.VAEEncode().encode(vae,src)[0]
         outputs=[]
