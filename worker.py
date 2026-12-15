@@ -47,7 +47,7 @@ def main():
     import comfy.model_management as mm
     from comfy_extras import nodes_custom_sampler as sam
     from comfy_extras.nodes_flux import EmptyFlux2LatentImage
-    if not torch.cuda.is_available(): raise RuntimeError('CUDA unavailable. Run INSTALL.bat with a supported NVIDIA driver.')
+    if not torch.cuda.is_available(): raise RuntimeError('CUDA unavailable. Run the manual setup in README.md with a supported NVIDIA driver.')
     folder=ROOT/'outputs'/(time.strftime('%Y%m%d-%H%M%S')+'-'+uuid4().hex[:8])
     folder.mkdir(parents=True)
     def load_model(node): return nodes.UNETLoader().load_unet(*w[node])[0]

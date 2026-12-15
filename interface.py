@@ -29,7 +29,7 @@ def setup_state(mode, engine):
         size = sum(MANIFEST[name]["size"] for name in pending) / 1024**3
         notice = (
             '<section class="model-note needed" role="status">'
-            '<strong>L/iZ · Model setup required</strong>'
+            '<strong>Model setup required</strong>'
             f'<p>{engine} · {len(pending)} of {len(names)} files to download ({size:.2f} GiB).</p>'
             '<p>Choose <b>Download models</b> below, then open Create. '
             'Interrupted downloads resume when you try again.</p></section>'
@@ -112,7 +112,7 @@ def generate(mode,image,prompt,engine,size,seed,match,shape=None,width=1024,heig
     if mode==TEXT and not (prompt or '').strip(): raise gr.Error('Describe the picture you want MOSS to create.')
     if size not in SIZES or mode not in (IMAGE,TEXT) or engine not in ('Steppe','PiD','Both'): raise gr.Error('Invalid workflow settings.')
     if missing(required_models(mode == TEXT, engine)):
-        raise gr.Error('Open Admin and choose Download models before generating.')
+        raise gr.Error('Open Settings and choose Download models before generating.')
     if seed == -1:
         seed = secrets.randbits(32)
     if seed is None or int(seed)!=seed or not 0<=seed<=2**32-1: raise gr.Error('Use -1 for random or a whole seed from 0 to 4294967295.')
@@ -167,15 +167,15 @@ def build():
         gpu=subprocess.check_output(['nvidia-smi','--query-gpu=memory.total','--format=csv,noheader,nounits'],text=True,timeout=5)
         capacity=f'{int(gpu.splitlines()[0])/1024:.1f} GB'
     except (OSError,ValueError,subprocess.SubprocessError): capacity='GPU memory unavailable'
-    with gr.Blocks(title='Detail Forge | Get Going Fast') as ui:
-        gr.HTML(f'<header class="hero"><div><b>GET GOING FAST · LOCAL AI</b><h1>Detail Forge</h1><p>Upscale a picture or create one from a prompt.</p><span>Running mode: NVIDIA CUDA · {capacity}</span><p><a href="https://getgoingfast.pro">GetGoingFast.pro ↗</a>　<a href="https://youtube.com/@TheAIHobbyGuy">TheAIHobbyGuy on YouTube ↗</a></p></div><strong>Your Time Is Limited.<br><b>Get Going Fast.</b></strong><img alt="Get Going Fast" src="data:image/png;base64,{art}"></header>')
+    with gr.Blocks(title='GGF Detail Forge | Get Going Fast') as ui:
+        gr.HTML(f'<header class="hero"><div><b>GET GOING FAST · LOCAL AI</b><h1>GGF Detail Forge</h1><p>Upscale a picture or create one from a prompt.</p><span>Running mode: NVIDIA CUDA · {capacity}</span><p><a href="https://getgoingfast.pro">GetGoingFast.pro ↗</a>　<a href="https://youtube.com/@TheAIHobbyGuy">TheAIHobbyGuy ↗</a></p></div><strong>Your Time Is Limited.<br><b>Get Going Fast.</b></strong><img alt="Get Going Fast" src="data:image/png;base64,{art}"></header>')
         first_engine, initial_tab, notice, action, initial_go, hint = opening_state()
         with gr.Row():
             mode = gr.Radio([IMAGE, TEXT], value=IMAGE, label="Workflow")
             engine = gr.Radio(["Steppe", "PiD", "Both"], value=first_engine, label="Upscaler")
         with gr.Tabs(selected=initial_tab["selected"]) as tabs:
             with gr.Tab("Create", id="create"):
-                setup_hint = gr.Markdown("**Open Admin and choose Download models for this workflow.**", visible=hint["visible"])
+                setup_hint = gr.Markdown("**Open Settings and choose Download models for this workflow.**", visible=hint["visible"])
                 with gr.Row():
                     with gr.Column():
                         img=gr.Image(label='Source picture',type='filepath',sources=['upload','clipboard'],format='png')
@@ -197,7 +197,7 @@ def build():
                         gallery=gr.Gallery(label='Results',columns=2,height=420,object_fit='contain')
                         files=gr.File(label='Save full-resolution PNGs',file_count='multiple',interactive=False)
                 gr.Markdown('Full detail uses a roughly one-megapixel base and enlarges each side four times. PiD uses NVIDIA research-licensed weights. Outputs and logs stay in the app folder.')
-            with gr.Tab("Admin", id="admin"):
+            with gr.Tab("Settings", id="admin"):
                 models_info = gr.HTML(notice)
                 get_models = gr.Button(action["value"], variant="primary", elem_id="model-action")
                 progress = gr.Textbox(label="Download and verification progress", interactive=False)
